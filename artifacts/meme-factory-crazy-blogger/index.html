@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#5b2ca0">
+    <meta name="description" content="Мем-Фабрика: Безумный Блогер — собирай смешные мемы из эмодзи.">
+    <title>МЕМ-ФАБРИКА — Безумный Блогер</title>
+    <script src="https://yandex.ru/games/sdk/v2"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b2ca0'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38'%3E😂%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <section id="menu-screen" class="screen menu-screen is-active" aria-label="Главное меню">
+        <div class="top-sticker">ФАБРИКА <span>№01</span></div>
+        <button class="settings-button settings-menu-button" id="menu-settings" aria-label="Настройки">⚙️</button>
+        <button class="profile-menu-button" id="menu-profile" aria-label="Открыть профиль">
+          <span class="profile-menu-avatar" id="menu-profile-avatar">М</span>
+          <span><b id="menu-profile-name">МЕМЛОРД</b><small id="menu-profile-followers">0 подписчиков</small></span>
+        </button>
+        <div class="menu-particles" aria-hidden="true">
+          <span class="float-emoji e1">😂</span><span class="float-emoji e2">🔥</span>
+          <span class="float-emoji e3">💀</span><span class="float-emoji e4">👽</span>
+          <span class="scribble s1">WOW</span><span class="scribble s2">ЛОЛ!</span>
+        </div>
+        <div class="menu-hero">
+          <div class="eyebrow">САМЫЙ СТРАННЫЙ КОНСТРУКТОР</div>
+          <h1>МЕМ-<br><span>ФАБРИКА</span></h1>
+          <div class="subtitle">Безумный Блогер</div>
+          <p class="menu-copy">Смешай героя, предметы и эффект.<br>Сними тренд, которого никто не ждал.</p>
+          <div class="menu-actions">
+            <button class="button button-primary button-play" id="play-button" data-testid="button-play">▶ ИГРАТЬ</button>
+            <button class="button button-profile-entry" id="menu-profile-action" data-testid="button-profile">МОЙ ПРОФИЛЬ <span>→</span></button>
+            <button class="button button-ghost" id="how-button" data-testid="button-how">❓ КАК ИГРАТЬ</button>
+          </div>
+        </div>
+        <div class="menu-footer"><span>6+ • БЕЗОПАСНАЯ ЗОНА</span><span>v 2.026</span></div>
+      </section>
+
+      <section id="editor-screen" class="screen editor-screen" aria-label="Редактор мема">
+        <header class="editor-header">
+          <button class="icon-button" id="editor-home" aria-label="В меню" data-testid="button-editor-home">⌂</button>
+          <div class="progress-copy"><span>ТВОРЧЕСКИЙ РЕЖИМ</span><strong>Шаг <b id="step-number">1</b>/4</strong></div>
+          <div class="editor-actions"><button class="settings-button" id="editor-settings" aria-label="Настройки">⚙️</button><button class="profile-header-button" id="editor-profile" aria-label="Профиль"><span id="editor-profile-avatar">М</span></button><button class="reset-button" id="reset-button" data-testid="button-reset">СБРОС <span>↺</span></button></div>
+        </header>
+        <div class="editor-layout">
+          <div class="canvas-column">
+            <div class="canvas-label"><span>ТВОЙ КАДР</span><i id="layer-count">0/5 предметов</i></div>
+            <div class="canvas-frame" id="canvas-frame">
+              <canvas id="meme-canvas" width="720" height="720" aria-label="Предпросмотр мема"></canvas>
+              <div class="canvas-corner corner-tl"></div><div class="canvas-corner corner-br"></div>
+              <div class="frame-stamp">REC <span></span></div>
+            </div>
+            <button class="button button-capture" id="capture-button" data-testid="button-capture">📸 СНЯТЬ ТРЕНД <span>→</span></button>
+          </div>
+          <div class="picker-column">
+            <div class="tab-bar" role="tablist" aria-label="Категории">
+              <button class="tab is-selected" data-tab="backgrounds" role="tab" data-testid="tab-backgrounds"><span>▧</span> ФОНЫ</button>
+              <button class="tab" data-tab="characters" role="tab" data-testid="tab-characters"><span>☻</span> ГЕРОИ</button>
+              <button class="tab" data-tab="items" role="tab" data-testid="tab-items"><span>✦</span> ШТУКИ</button>
+              <button class="tab" data-tab="effects" role="tab" data-testid="tab-effects"><span>✹</span> ЭФФЕКТЫ</button>
+            </div>
+            <div class="picker-heading"><h2 id="picker-title">Выбери сцену</h2><span id="picker-hint">листай →</span></div>
+            <div id="picker-grid" class="picker-grid" role="tabpanel"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile-screen" class="screen profile-screen" aria-label="Профиль блогера">
+        <header class="profile-header">
+          <button class="icon-button" id="profile-home" aria-label="В меню">⌂</button>
+          <div class="profile-header-title"><span>КАБИНЕТ БЛОГЕРА</span><strong>МОЙ ПРОФИЛЬ</strong></div>
+          <button class="settings-button" id="profile-settings" aria-label="Настройки">⚙️</button>
+        </header>
+        <main class="profile-content">
+          <section class="profile-hero-card">
+            <div class="profile-identity">
+              <button class="profile-avatar-large" id="profile-avatar-button" aria-label="Изменить цвет аватара"><span id="profile-avatar">М</span></button>
+              <div class="profile-identity-copy">
+                <span class="profile-kicker">ТВОЙ КАНАЛ</span>
+                <h1 id="profile-display-name">МЕМЛОРД</h1>
+                <p id="profile-level-copy">Уровень 1 · Новичок</p>
+              </div>
+            </div>
+            <div class="profile-xp">
+              <div><span>ОПЫТ БЛОГЕРА</span><b id="profile-xp-copy">0 / 100 XP</b></div>
+              <div class="profile-xp-track"><span id="profile-xp-bar"></span></div>
+            </div>
+            <button class="profile-edit-button" id="profile-edit-button">ИЗМЕНИТЬ НИК <span>↗</span></button>
+          </section>
+
+          <div class="profile-tabs" role="tablist" aria-label="Разделы профиля">
+            <button class="profile-tab is-selected" id="profile-tab-overview" data-profile-tab="overview" role="tab">ПРОФИЛЬ</button>
+            <button class="profile-tab" id="profile-tab-stats" data-profile-tab="stats" role="tab">СТАТИСТИКА</button>
+          </div>
+
+          <section class="profile-panel is-active" id="profile-overview-panel" data-profile-panel="overview">
+            <div class="profile-stat-grid">
+              <article class="profile-stat-card profile-stat-followers"><span>ПОДПИСЧИКИ</span><strong id="profile-followers">0</strong><small>игровая аудитория</small></article>
+              <article class="profile-stat-card"><span>УРОВЕНЬ</span><strong id="profile-level">1</strong><small id="profile-level-label">Новичок</small></article>
+              <article class="profile-stat-card"><span>МЕМОВ СОЗДАНО</span><strong id="profile-posts">0</strong><small>публикаций</small></article>
+              <article class="profile-stat-card"><span>ЛУЧШЕЕ ВИДЕО</span><strong id="profile-best-views">0</strong><small>просмотров</small></article>
+            </div>
+            <div class="profile-note"><span class="profile-note-mark">✦</span><p>Создавай мемы и выпускай их в тренд-ленту. Здесь растёт твой игровой канал — без подключения настоящих соцсетей.</p></div>
+          </section>
+
+          <section class="profile-panel" id="profile-stats-panel" data-profile-panel="stats">
+            <div class="profile-total-card">
+              <div><span>ВСЕГО ПРОСМОТРОВ</span><strong id="profile-total-views">0</strong></div>
+              <div class="profile-total-arrow">↗</div>
+            </div>
+            <div class="profile-stat-grid profile-stat-grid-small">
+              <article class="profile-stat-card"><span>ЛАЙКИ</span><strong id="profile-total-likes">0</strong><small>на всех мемах</small></article>
+              <article class="profile-stat-card"><span>КОММЕНТАРИИ</span><strong id="profile-total-comments">0</strong><small>реакций ленты</small></article>
+              <article class="profile-stat-card"><span>СРЕДНЯЯ ВИРУСНОСТЬ</span><strong id="profile-average-score">0</strong><small>за публикацию</small></article>
+              <article class="profile-stat-card"><span>ПОСЛЕДНИЙ МЕМ</span><strong id="profile-last-post">—</strong><small id="profile-last-post-meta">ещё не создан</small></article>
+            </div>
+            <div class="recent-posts">
+              <div class="recent-posts-heading"><span>ПОСЛЕДНИЕ ПУБЛИКАЦИИ</span><small id="profile-posts-count">0 записей</small></div>
+              <div id="profile-recent-posts" class="recent-posts-list"><p class="profile-empty">Сними первый тренд, и он появится здесь.</p></div>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <section id="result-screen" class="screen result-screen" aria-label="Опубликованный мем">
+        <header class="result-header">
+          <button class="icon-button light-icon" id="result-back" aria-label="Назад" data-testid="button-result-back">←</button>
+          <div class="result-brand">МЕМ-ФАБРИКА <span>/ LIVE</span></div>
+          <button class="share-mini" id="result-share" data-testid="button-result-share">↗</button>
+        </header>
+        <div class="reel-layout">
+          <div class="reel-video-wrap" id="reel-video-wrap">
+            <canvas id="result-canvas" width="720" height="720" aria-label="Готовый мем"></canvas>
+            <div class="reel-gradient"></div>
+            <div class="reel-play" aria-hidden="true">▶</div>
+            <div id="hype-stamp" class="hype-stamp" hidden>💀 ХАЙП ИЛИ КРИНЖ?</div>
+            <div class="video-progress"><span></span></div>
+            <div class="music-ticker"><span>🎵</span> Original Sound - Мем-Фабрика</div>
+          </div>
+          <aside class="engagement-rail">
+            <div class="avatar avatar-big">МФ</div>
+             <button class="engage-button" data-testid="button-like"><span>❤️</span><b id="like-count">1</b></button>
+            <button class="engage-button" data-testid="button-comments"><span>💬</span><b>8.4K</b></button>
+            <button class="engage-button" id="rail-share" data-testid="button-rail-share"><span>📤</span><b>ПОДЕЛИТЬСЯ</b></button>
+          </aside>
+        </div>
+        <div class="result-info">
+          <div class="result-user"><span class="verified-dot">✓</span> @memelord2026 <button class="follow-button" id="follow-button">ПОДПИСАТЬСЯ</button></div>
+          <p>жиза 😂 <strong>#мем</strong> <strong>#тренд</strong></p>
+        </div>
+        <div class="viral-growth" aria-live="polite">
+          <div class="viral-growth-top"><span class="chaos-chip" id="chaos-score">ВИРУСНОСТЬ 10K</span><span id="viral-phase" class="growth-live">● ЗАГРУЗКА...</span></div>
+          <strong id="views-count">15</strong><span class="views-label">ПРОСМОТРОВ</span>
+          <div class="growth-track"><span id="growth-progress"></span></div>
+        </div>
+        <div class="comments-box"><div class="comments-title">КОММЕНТЫ <span id="comments-count">3</span></div><div id="fake-comments" class="fake-comments"></div></div>
+        <div class="result-actions">
+          <button class="button button-primary" id="share-button" data-testid="button-share">📤 ПОДЕЛИТЬСЯ</button>
+          <button class="button button-ghost" id="new-meme-button" data-testid="button-new-meme">🔄 НОВЫЙ МЕМ</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="tutorial-modal" class="modal-backdrop" hidden>
+      <div class="modal tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+        <button class="modal-close" id="tutorial-close" aria-label="Закрыть">×</button>
+        <div class="modal-kicker">МИНИ-ИНСТРУКЦИЯ</div>
+        <h2 id="tutorial-title">Как собрать<br><span>шедевр?</span></h2>
+        <div class="tutorial-steps">
+          <div class="tutorial-step"><span class="step-emoji">🧠</span><b>1. Выбери героя</b><small>Кто сегодня в кадре?</small></div>
+          <div class="tutorial-step"><span class="step-emoji">🎒</span><b>2. Навешай странностей</b><small>До пяти штук за раз!</small></div>
+          <div class="tutorial-step"><span class="step-emoji">✨</span><b>3. Вруби эффект</b><small>Чем нелепее, тем лучше.</small></div>
+        </div>
+        <button class="button button-primary" id="tutorial-start" data-testid="button-tutorial-start">ПОНЯТНО, ПОГНАЛИ!</button>
+      </div>
+    </div>
+    <div id="share-modal" class="modal-backdrop" hidden>
+      <div class="modal share-card" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <button class="modal-close" id="share-close" aria-label="Закрыть">×</button>
+        <div class="share-spark">✦</div><h2 id="share-title">Мем готов!<br><span>Скинь другу 👇</span></h2>
+        <div class="share-link"><span id="share-url">memefactory.fun/m/LOL-2026</span><button id="copy-button" data-testid="button-copy">КОПИРОВАТЬ</button></div>
+        <button class="button button-primary" id="native-share-button" data-testid="button-native-share">📤 ПОДЕЛИТЬСЯ</button>
+        <button class="button yandex-button" id="yandex-share-button" data-testid="button-yandex-share">◉ Поделиться в Я.Играх</button>
+        <p id="share-status" class="share-status">Ссылка живёт вечно. Ну почти.</p>
+      </div>
+    </div>
+    <div id="profile-name-modal" class="modal-backdrop" hidden>
+      <div class="modal profile-edit-card" role="dialog" aria-modal="true" aria-labelledby="profile-edit-title">
+        <button class="modal-close" id="profile-edit-close" aria-label="Закрыть">×</button>
+        <div class="modal-kicker">НАСТРОЙКА КАНАЛА</div>
+        <h2 id="profile-edit-title">Как тебя<br><span>называть?</span></h2>
+        <label class="profile-name-label" for="profile-name-input">ИГРОВОЙ НИК</label>
+        <input id="profile-name-input" class="profile-name-input" maxlength="16" autocomplete="nickname" placeholder="Например, МемЛорд">
+        <p class="profile-edit-hint">Ник виден только в твоём игровом профиле.</p>
+        <button class="button button-primary" id="profile-name-save">СОХРАНИТЬ НИК</button>
+      </div>
+    </div>
+    <div id="settings-modal" class="modal-backdrop" hidden>
+      <div class="modal settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <button class="modal-close" id="settings-close" aria-label="Закрыть">×</button>
+        <div class="modal-kicker">ПАНЕЛЬ БЛОГЕРА</div>
+        <h2 id="settings-title">Настройки<br><span>мемодела</span></h2>
+        <div class="settings-list">
+          <button class="setting-row" data-setting="sfx"><span class="setting-icon">🔊</span><span class="setting-copy"><b>Звук</b><small>Клики и громкие вехи</small></span><span class="setting-value" id="setting-sfx-value"></span><span class="setting-switch" id="setting-sfx-switch"></span></button>
+          <button class="setting-row" data-setting="music"><span class="setting-icon">🎵</span><span class="setting-copy"><b>Музыка</b><small>Тикер Original Sound</small></span><span class="setting-value" id="setting-music-value"></span><span class="setting-switch" id="setting-music-switch"></span></button>
+          <button class="setting-row" data-setting="vibration"><span class="setting-icon">📳</span><span class="setting-copy"><b>Вибрация</b><small id="vibration-note">Лёгкий отклик на нажатия</small></span><span class="setting-value" id="setting-vibration-value"></span><span class="setting-switch" id="setting-vibration-switch"></span></button>
+        </div>
+        <button class="button settings-danger" id="clear-progress-button">🗑️ СБРОСИТЬ ПРОГРЕСС</button>
+        <button class="button button-ghost settings-rules-button" id="rules-button">📜 ОБ ИГРЕ / ПОЛИТИКА</button>
+        <button class="button button-primary" id="settings-close-button">❌ ЗАКРЫТЬ</button>
+      </div>
+    </div>
+    <div id="rules-modal" class="modal-backdrop" hidden>
+      <div class="modal rules-card" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <button class="modal-close" id="rules-close" aria-label="Закрыть">×</button>
+        <div class="modal-kicker">МЕМ-ФАБРИКА</div>
+        <h2 id="rules-title">О игре<br><span>и приватности</span></h2>
+        <p>Игра «Мем-Фабрика» не собирает ваши личные данные. Все мемы сохраняются только в памяти вашего браузера (localStorage). Для детей 6+.</p>
+        <p>Собирай мемы только для весёлых и добрых шуток. Не добавляй личные данные и не обижай других.</p>
+        <button class="button button-primary" id="rules-close-button">ПОНЯТНО</button>
+      </div>
+    </div>
+    <div id="confirm-modal" class="modal-backdrop" hidden>
+      <div class="modal confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="share-spark">🗑️</div>
+        <h2 id="confirm-title">Точно удалить<br><span>все мемы?</span></h2>
+        <p>Сохранённый прогресс и секреты исчезнут с этого устройства.</p>
+        <div class="confirm-actions"><button class="button button-ghost" id="confirm-cancel">ОТМЕНА</button><button class="button settings-danger" id="confirm-delete">УДАЛИТЬ</button></div>
+      </div>
+    </div>
+    <div id="push-notifications" class="push-notifications" aria-live="polite"></div>
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    <div id="viral-badge" class="viral-badge" hidden>🏆 ЛЕГЕНДАРНЫЙ МЕМ!</div>
+    <div id="toast" class="unlock-toast" role="status" aria-live="polite"></div>
+    <script src="data.js"></script>
+    <script src="effects.js"></script>
+    <script src="editor.js"></script>
+    <script src="scenes.js"></script>
+    <script src="tiktok-ui.js"></script>
+    <script src="sharing.js"></script>
+    <script src="settings.js"></script>
+    <script src="profile.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
